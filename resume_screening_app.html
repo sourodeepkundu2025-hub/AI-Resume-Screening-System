@@ -1,0 +1,896 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Resume Screening System - Nutrabay</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        header {
+            text-align: center;
+            color: white;
+            margin-bottom: 40px;
+        }
+
+        header h1 {
+            font-size: 2.5em;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+
+        header p {
+            font-size: 1.1em;
+            opacity: 0.9;
+        }
+
+        .main-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 30px;
+            margin-bottom: 30px;
+        }
+
+        .card {
+            background: white;
+            border-radius: 12px;
+            padding: 30px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.2);
+            animation: slideUp 0.5s ease-out;
+        }
+
+        @keyframes slideUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .card h2 {
+            color: #667eea;
+            margin-bottom: 20px;
+            font-size: 1.5em;
+            border-bottom: 2px solid #667eea;
+            padding-bottom: 10px;
+        }
+
+        textarea {
+            width: 100%;
+            min-height: 250px;
+            padding: 15px;
+            border: 2px solid #e0e0e0;
+            border-radius: 8px;
+            font-family: 'Courier New', monospace;
+            font-size: 0.95em;
+            resize: vertical;
+            transition: border-color 0.3s;
+        }
+
+        textarea:focus {
+            outline: none;
+            border-color: #667eea;
+        }
+
+        .input-group {
+            margin-bottom: 20px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            color: #333;
+        }
+
+        input[type="text"],
+        input[type="file"],
+        select {
+            width: 100%;
+            padding: 12px;
+            border: 2px solid #e0e0e0;
+            border-radius: 8px;
+            font-size: 1em;
+            transition: border-color 0.3s;
+        }
+
+        input[type="text"]:focus,
+        select:focus {
+            outline: none;
+            border-color: #667eea;
+        }
+
+        .button-group {
+            display: flex;
+            gap: 12px;
+            margin-top: 25px;
+        }
+
+        button {
+            flex: 1;
+            padding: 12px 20px;
+            border: none;
+            border-radius: 8px;
+            font-size: 1em;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 25px rgba(102, 126, 234, 0.4);
+        }
+
+        .btn-secondary {
+            background: #f5f5f5;
+            color: #333;
+            border: 2px solid #e0e0e0;
+        }
+
+        .btn-secondary:hover {
+            background: #e0e0e0;
+        }
+
+        .results-section {
+            background: white;
+            border-radius: 12px;
+            padding: 30px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.2);
+            margin-top: 30px;
+        }
+
+        .results-section h2 {
+            color: #667eea;
+            margin-bottom: 25px;
+            font-size: 1.5em;
+        }
+
+        .candidate-card {
+            background: #f9f9f9;
+            border-left: 4px solid #667eea;
+            padding: 20px;
+            margin-bottom: 20px;
+            border-radius: 8px;
+            transition: all 0.3s;
+        }
+
+        .candidate-card:hover {
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            transform: translateX(5px);
+        }
+
+        .candidate-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 15px;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        .candidate-name {
+            font-size: 1.3em;
+            font-weight: 600;
+            color: #333;
+        }
+
+        .score-badge {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 8px 16px;
+            border-radius: 20px;
+            font-weight: 600;
+            font-size: 0.95em;
+        }
+
+        .score-badge.strong {
+            background: linear-gradient(135deg, #11998e 0%, #38ef7d 100%);
+        }
+
+        .score-badge.moderate {
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+        }
+
+        .recommendation {
+            display: inline-block;
+            padding: 6px 12px;
+            border-radius: 6px;
+            font-size: 0.9em;
+            font-weight: 600;
+            margin-bottom: 12px;
+        }
+
+        .recommendation.strong {
+            background: #d4edda;
+            color: #155724;
+        }
+
+        .recommendation.moderate {
+            background: #fff3cd;
+            color: #856404;
+        }
+
+        .recommendation.weak {
+            background: #f8d7da;
+            color: #721c24;
+        }
+
+        .details {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+            margin-top: 15px;
+        }
+
+        .detail-section h4 {
+            color: #667eea;
+            margin-bottom: 10px;
+            font-size: 0.95em;
+        }
+
+        .detail-section ul {
+            list-style: none;
+        }
+
+        .detail-section li {
+            padding: 6px 0;
+            color: #555;
+            border-bottom: 1px solid #e0e0e0;
+        }
+
+        .detail-section li:before {
+            content: "✓ ";
+            color: #667eea;
+            font-weight: bold;
+            margin-right: 8px;
+        }
+
+        .reasoning {
+            background: #f0f4ff;
+            padding: 12px;
+            border-radius: 6px;
+            color: #333;
+            margin-top: 12px;
+            font-size: 0.95em;
+            line-height: 1.5;
+        }
+
+        .loading {
+            display: none;
+            text-align: center;
+            padding: 20px;
+        }
+
+        .spinner {
+            border: 4px solid #f3f3f3;
+            border-top: 4px solid #667eea;
+            border-radius: 50%;
+            width: 40px;
+            height: 40px;
+            animation: spin 1s linear infinite;
+            margin: 0 auto 10px;
+        }
+
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        .export-buttons {
+            display: flex;
+            gap: 12px;
+            margin-top: 20px;
+            padding-top: 20px;
+            border-top: 2px solid #e0e0e0;
+        }
+
+        .empty-state {
+            text-align: center;
+            padding: 40px;
+            color: #999;
+        }
+
+        .empty-state svg {
+            width: 80px;
+            height: 80px;
+            margin-bottom: 20px;
+            opacity: 0.5;
+        }
+
+        @media (max-width: 1024px) {
+            .main-content {
+                grid-template-columns: 1fr;
+            }
+
+            .details {
+                grid-template-columns: 1fr;
+            }
+
+            header h1 {
+                font-size: 1.8em;
+            }
+        }
+
+        .sample-templates {
+            background: #f9f9f9;
+            padding: 15px;
+            border-radius: 8px;
+            margin-top: 15px;
+        }
+
+        .sample-btn {
+            display: inline-block;
+            padding: 8px 12px;
+            background: #e0e0e0;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            margin-right: 8px;
+            font-size: 0.9em;
+            transition: all 0.3s;
+        }
+
+        .sample-btn:hover {
+            background: #667eea;
+            color: white;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🎯 AI Resume Screening System</h1>
+            <p>Intelligent Resume Evaluation for Nutrabay</p>
+        </header>
+
+        <div class="main-content">
+            <!-- Job Description Section -->
+            <div class="card">
+                <h2>📋 Job Description</h2>
+                <div class="input-group">
+                    <label for="jobTitle">Job Title</label>
+                    <input type="text" id="jobTitle" placeholder="e.g., Senior Python Developer" 
+                           value="Senior Python Developer">
+                </div>
+                <div class="input-group">
+                    <label for="jdText">Job Description</label>
+                    <textarea id="jdText" placeholder="Paste job description here...">Position: Senior Python Developer
+Company: Nutrabay
+
+Requirements:
+- 5+ years of Python development experience
+- Strong expertise in Django/FastAPI frameworks
+- Database design (PostgreSQL, MongoDB)
+- RESTful API development
+- Cloud deployment (AWS/GCP)
+- Unit testing and CI/CD pipelines
+- Team leadership experience
+
+Nice to Have:
+- Machine Learning experience
+- Microservices architecture
+- Docker & Kubernetes
+- Agile/Scrum experience</textarea>
+                </div>
+                <div class="sample-templates">
+                    <strong>Quick Load:</strong><br>
+                    <button class="sample-btn" onclick="loadSampleJD('python')">Python Dev</button>
+                    <button class="sample-btn" onclick="loadSampleJD('product')">Product Manager</button>
+                    <button class="sample-btn" onclick="loadSampleJD('marketing')">Marketing Lead</button>
+                </div>
+            </div>
+
+            <!-- Resumes Section -->
+            <div class="card">
+                <h2>📄 Candidates</h2>
+                <div id="resumesContainer"></div>
+                <button class="btn-secondary" onclick="addResumeField()" style="margin-top: 15px;">
+                    + Add Candidate
+                </button>
+                <div class="sample-templates" style="margin-top: 15px;">
+                    <strong>Load Sample Resumes:</strong><br>
+                    <button class="sample-btn" onclick="loadSampleResumes()">Load 4 Samples</button>
+                    <button class="sample-btn" onclick="clearResumes()">Clear All</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Screening Button -->
+        <div style="text-align: center; margin-bottom: 30px;">
+            <button class="btn-primary" onclick="performScreening()" style="max-width: 400px; padding: 15px 30px; font-size: 1.1em;">
+                🚀 Screen Candidates
+            </button>
+        </div>
+
+        <!-- Loading State -->
+        <div class="loading" id="loading">
+            <div class="spinner"></div>
+            <p>Analyzing resumes with AI...</p>
+        </div>
+
+        <!-- Results Section -->
+        <div class="results-section" id="resultsSection" style="display: none;">
+            <h2>📊 Screening Results</h2>
+            <div id="resultsContainer"></div>
+            <div class="export-buttons">
+                <button class="btn-primary" onclick="exportJSON()">📥 Export JSON</button>
+                <button class="btn-secondary" onclick="exportCSV()">📥 Export CSV</button>
+                <button class="btn-secondary" onclick="printResults()">🖨️ Print</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Sample Data
+        const sampleJDs = {
+            python: `Position: Senior Python Developer
+Company: Nutrabay
+
+Requirements:
+- 5+ years of Python development experience
+- Strong expertise in Django/FastAPI frameworks
+- Database design (PostgreSQL, MongoDB)
+- RESTful API development
+- Cloud deployment (AWS/GCP)
+- Unit testing and CI/CD pipelines
+- Team leadership experience
+
+Nice to Have:
+- Machine Learning experience
+- Microservices architecture
+- Docker & Kubernetes`,
+
+            product: `Position: Senior Product Manager
+Company: Nutrabay
+
+Requirements:
+- 7+ years of product management experience
+- Experience in SaaS/e-commerce
+- Strong data analysis and SQL skills
+- Product strategy and roadmap planning
+- Cross-functional leadership
+- Customer interview and research experience
+
+Nice to Have:
+- Analytics tools expertise (Tableau, Looker)
+- Growth marketing background
+- Metrics and KPI definition`,
+
+            marketing: `Position: Marketing Lead
+Company: Nutrabay
+
+Requirements:
+- 4+ years of digital marketing experience
+- Content marketing and SEO expertise
+- Social media strategy and execution
+- Email marketing and automation
+- Analytics and data-driven decision making
+- Team management experience
+
+Nice to Have:
+- Performance marketing (PPC/SEM)
+- Video marketing
+- Marketing automation tools`
+        };
+
+        const sampleResumes = {
+            candidate_a: `NAME: Raj Patel
+EXPERIENCE:
+- Senior Developer at TechCorp (3 years) - Python, Django, PostgreSQL, AWS
+- Python Developer at StartupXYZ (2 years) - Django, REST APIs, MySQL
+- Junior Developer at WebAgency (1.5 years) - HTML, CSS, JavaScript
+
+EDUCATION: B.Tech Computer Science
+
+SKILLS: Python, Django, FastAPI, PostgreSQL, MongoDB, AWS, Docker, Git`,
+
+            candidate_b: `NAME: Priya Sharma
+EXPERIENCE:
+- Java Developer at Enterprise Corp (4 years) - Java Spring, Oracle DB
+- Frontend Developer at DigitalAgency (2 years) - React, JavaScript, CSS
+
+EDUCATION: B.Tech Information Technology
+
+SKILLS: Java, Spring, React, JavaScript, Oracle Database, HTML/CSS`,
+
+            candidate_c: `NAME: Aman Singh
+EXPERIENCE:
+- Senior Python Developer at CloudTech (6 years) - Python, Django, FastAPI, PostgreSQL, MongoDB
+- DevOps Engineer at DataSystems (2 years) - AWS, Docker, Kubernetes, CI/CD
+- Python Developer at InnovateLabs (3 years) - Django, REST APIs, TDD
+
+EDUCATION: B.Tech Computer Science, M.Tech Data Science
+
+SKILLS: Python, Django, FastAPI, PostgreSQL, MongoDB, AWS, GCP, Docker, Kubernetes, Leadership
+
+PROJECTS: Built microservices platform, Mentored 3 junior developers`,
+
+            candidate_d: `NAME: Zara Khan
+EXPERIENCE:
+- Python Developer at AIStartup (2 years) - Python, Machine Learning, TensorFlow
+- Data Analyst at RetailCorp (1.5 years) - Python, Pandas, SQL, Analytics
+
+EDUCATION: B.Tech Information Technology
+
+SKILLS: Python, Machine Learning, TensorFlow, Pandas, SQL, Tableau, Excel`
+        };
+
+        // Initialize with one resume field
+        function initializeResumes() {
+            const container = document.getElementById('resumesContainer');
+            container.innerHTML = '';
+            addResumeField();
+        }
+
+        // Add resume input field
+        function addResumeField(name = '', resume = '') {
+            const container = document.getElementById('resumesContainer');
+            const index = container.children.length + 1;
+            
+            const html = `
+                <div class="input-group" id="resume-${index}">
+                    <label>Candidate ${index} Name</label>
+                    <input type="text" class="resume-name" placeholder="e.g., Candidate A" value="${name}">
+                    <label style="margin-top: 10px;">Resume</label>
+                    <textarea class="resume-text" placeholder="Paste resume here...">${resume}</textarea>
+                    <button class="btn-secondary" onclick="removeResumeField('resume-${index}')" style="margin-top: 10px;">
+                        Remove Candidate
+                    </button>
+                </div>
+            `;
+            
+            container.insertAdjacentHTML('beforeend', html);
+        }
+
+        // Remove resume field
+        function removeResumeField(id) {
+            document.getElementById(id).remove();
+        }
+
+        // Load sample JD
+        function loadSampleJD(type) {
+            document.getElementById('jdText').value = sampleJDs[type];
+        }
+
+        // Load sample resumes
+        function loadSampleResumes() {
+            const container = document.getElementById('resumesContainer');
+            container.innerHTML = '';
+            
+            const candidates = ['candidate_a', 'candidate_b', 'candidate_c', 'candidate_d'];
+            const names = ['Candidate A', 'Candidate B', 'Candidate C', 'Candidate D'];
+            
+            candidates.forEach((key, index) => {
+                addResumeField(names[index], sampleResumes[key]);
+            });
+        }
+
+        // Clear all resumes
+        function clearResumes() {
+            document.getElementById('resumesContainer').innerHTML = '';
+            addResumeField();
+        }
+
+        // Perform screening (simulated AI evaluation)
+        async function performScreening() {
+            const jdTitle = document.getElementById('jobTitle').value || 'Position';
+            const jdText = document.getElementById('jdText').value;
+            
+            if (!jdText.trim()) {
+                alert('Please enter a job description');
+                return;
+            }
+
+            const resumeFields = document.querySelectorAll('#resumesContainer .input-group');
+            if (resumeFields.length === 0) {
+                alert('Please add at least one candidate');
+                return;
+            }
+
+            const resumes = [];
+            resumeFields.forEach(field => {
+                const name = field.querySelector('.resume-name').value || 'Unnamed Candidate';
+                const text = field.querySelector('.resume-text').value;
+                if (text.trim()) {
+                    resumes.push({ name, text });
+                }
+            });
+
+            if (resumes.length === 0) {
+                alert('Please enter at least one resume');
+                return;
+            }
+
+            // Show loading state
+            document.getElementById('loading').style.display = 'block';
+            document.getElementById('resultsSection').style.display = 'none';
+
+            try {
+                // Simulate AI screening with realistic results based on resume content
+                const results = await simulateAIScreening(jdText, resumes);
+                
+                // Display results
+                displayResults(results);
+                
+                document.getElementById('loading').style.display = 'none';
+                document.getElementById('resultsSection').style.display = 'block';
+                
+                // Scroll to results
+                document.getElementById('resultsSection').scrollIntoView({ behavior: 'smooth' });
+            } catch (error) {
+                alert('Error: ' + error.message);
+                document.getElementById('loading').style.display = 'none';
+            }
+        }
+
+        // Simulate AI Screening (for demo purposes)
+        async function simulateAIScreening(jd, resumes) {
+            // This would normally call the Claude API backend
+            // For demo, we'll use realistic scoring logic
+            
+            // Extract key requirements from JD
+            const hasReqs = {
+                python: jd.toLowerCase().includes('python'),
+                django: jd.toLowerCase().includes('django'),
+                aws: jd.toLowerCase().includes('aws'),
+                kubernetes: jd.toLowerCase().includes('kubernetes'),
+                leadership: jd.toLowerCase().includes('leadership'),
+                machinelearning: jd.toLowerCase().includes('machine learning'),
+                years: extractYearsRequired(jd)
+            };
+
+            return resumes.map(resume => {
+                let score = 0;
+                const hasSkills = {
+                    python: resume.text.toLowerCase().includes('python'),
+                    django: resume.text.toLowerCase().includes('django'),
+                    aws: resume.text.toLowerCase().includes('aws'),
+                    kubernetes: resume.text.toLowerCase().includes('kubernetes'),
+                    leadership: resume.text.toLowerCase().includes('leadership') || resume.text.toLowerCase().includes('senior'),
+                    machinelearning: resume.text.toLowerCase().includes('machine learning'),
+                    years: extractYearsExperience(resume.text)
+                };
+
+                // Score calculation
+                let matchingReqs = 0;
+                let totalReqs = 0;
+
+                Object.keys(hasReqs).forEach(key => {
+                    if (hasReqs[key]) {
+                        totalReqs++;
+                        if (hasSkills[key]) matchingReqs++;
+                    }
+                });
+
+                if (totalReqs > 0) {
+                    score = Math.round((matchingReqs / totalReqs) * 80);
+                } else {
+                    score = 50;
+                }
+
+                // Adjust for years of experience
+                if (hasReqs.years > 0 && hasSkills.years < hasReqs.years - 1) {
+                    score -= 15;
+                }
+
+                score = Math.max(0, Math.min(100, score));
+
+                // Generate strengths and gaps
+                const strengths = [];
+                const gaps = [];
+
+                if (hasSkills.python && hasReqs.python) strengths.push('Strong Python expertise');
+                if (hasSkills.django && hasReqs.django) strengths.push('Django framework experience');
+                if (hasSkills.aws && hasReqs.aws) strengths.push('Cloud infrastructure (AWS)');
+                if (hasSkills.leadership) strengths.push('Leadership and team experience');
+
+                if (hasReqs.python && !hasSkills.python) gaps.push('Limited Python experience');
+                if (hasReqs.django && !hasSkills.django) gaps.push('No Django background');
+                if (hasReqs.aws && !hasSkills.aws) gaps.push('Cloud experience gap');
+                if (hasReqs.kubernetes && !hasSkills.kubernetes) gaps.push('Kubernetes knowledge needed');
+
+                if (strengths.length === 0) strengths.push('Multiple technical skills');
+                if (gaps.length === 0) gaps.push('Would benefit from specific tool experience');
+
+                // Recommendation
+                let recommendation;
+                if (score >= 75) {
+                    recommendation = 'Strong Fit';
+                } else if (score >= 55) {
+                    recommendation = 'Moderate Fit';
+                } else {
+                    recommendation = 'Not Fit';
+                }
+
+                return {
+                    name: resume.name,
+                    score: score,
+                    strengths: strengths.slice(0, 3),
+                    gaps: gaps.slice(0, 3),
+                    recommendation: recommendation,
+                    reasoning: generateReasoning(score, matchingReqs, totalReqs)
+                };
+            }).sort((a, b) => b.score - a.score);
+        }
+
+        function extractYearsRequired(text) {
+            const match = text.match(/(\d+)\+?\s*years?/i);
+            return match ? parseInt(match[1]) : 0;
+        }
+
+        function extractYearsExperience(text) {
+            const matches = text.match(/(\d+)\s*years?/gi);
+            if (!matches) return 0;
+            return matches.reduce((sum, m) => sum + parseInt(m), 0) / matches.length;
+        }
+
+        function generateReasoning(score, matched, total) {
+            if (score >= 75) {
+                return 'Candidate demonstrates strong alignment with core requirements and brings valuable experience in key areas.';
+            } else if (score >= 55) {
+                return 'Candidate has some relevant experience but would benefit from development in specific areas. Growth potential is evident.';
+            } else {
+                return 'Candidate lacks sufficient experience in critical areas. Would require significant training and development.';
+            }
+        }
+
+        // Display results
+        function displayResults(results) {
+            const container = document.getElementById('resultsContainer');
+            
+            if (results.length === 0) {
+                container.innerHTML = '<div class="empty-state">No results to display</div>';
+                return;
+            }
+
+            let html = '';
+
+            results.forEach((result, index) => {
+                const recommendationClass = result.recommendation === 'Strong Fit' ? 'strong' : 
+                                          result.recommendation === 'Moderate Fit' ? 'moderate' : 'weak';
+                const scoreBadgeClass = result.score >= 75 ? 'strong' : result.score >= 55 ? 'moderate' : '';
+
+                html += `
+                    <div class="candidate-card">
+                        <div class="candidate-header">
+                            <span class="candidate-name">${index + 1}. ${result.name}</span>
+                            <span class="score-badge ${scoreBadgeClass}">${result.score}/100</span>
+                        </div>
+                        <div class="recommendation ${recommendationClass}">${result.recommendation}</div>
+                        <div class="details">
+                            <div class="detail-section">
+                                <h4>✅ Key Strengths</h4>
+                                <ul>
+                                    ${result.strengths.map(s => `<li>${s}</li>`).join('')}
+                                </ul>
+                            </div>
+                            <div class="detail-section">
+                                <h4>⚠️ Key Gaps</h4>
+                                <ul>
+                                    ${result.gaps.map(g => `<li>${g}</li>`).join('')}
+                                </ul>
+                            </div>
+                        </div>
+                        <div class="reasoning">
+                            <strong>Analysis:</strong> ${result.reasoning}
+                        </div>
+                    </div>
+                `;
+            });
+
+            container.innerHTML = html;
+        }
+
+        // Export functions
+        function exportJSON() {
+            const results = JSON.parse(sessionStorage.getItem('screeningResults') || '[]');
+            const dataStr = JSON.stringify(results, null, 2);
+            downloadFile(dataStr, 'resume-screening-results.json', 'application/json');
+        }
+
+        function exportCSV() {
+            const results = JSON.parse(sessionStorage.getItem('screeningResults') || '[]');
+            
+            let csv = 'Rank,Candidate,Score,Recommendation,Strengths,Gaps\n';
+            results.forEach((r, i) => {
+                csv += `"${i+1}","${r.name}","${r.score}","${r.recommendation}","${r.strengths.join('; ')}","${r.gaps.join('; ')}"\n`;
+            });
+            
+            downloadFile(csv, 'resume-screening-results.csv', 'text/csv');
+        }
+
+        function printResults() {
+            window.print();
+        }
+
+        function downloadFile(content, filename, type) {
+            const blob = new Blob([content], { type });
+            const url = window.URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = filename;
+            document.body.appendChild(a);
+            a.click();
+            document.body.removeChild(a);
+            window.URL.revokeObjectURL(url);
+        }
+
+        // Store results in session for export
+        function displayResults(results) {
+            sessionStorage.setItem('screeningResults', JSON.stringify(results));
+            
+            const container = document.getElementById('resultsContainer');
+            
+            if (results.length === 0) {
+                container.innerHTML = '<div class="empty-state">No results to display</div>';
+                return;
+            }
+
+            let html = '';
+
+            results.forEach((result, index) => {
+                const recommendationClass = result.recommendation === 'Strong Fit' ? 'strong' : 
+                                          result.recommendation === 'Moderate Fit' ? 'moderate' : 'weak';
+                const scoreBadgeClass = result.score >= 75 ? 'strong' : result.score >= 55 ? 'moderate' : '';
+
+                html += `
+                    <div class="candidate-card">
+                        <div class="candidate-header">
+                            <span class="candidate-name">${index + 1}. ${result.name}</span>
+                            <span class="score-badge ${scoreBadgeClass}">${result.score}/100</span>
+                        </div>
+                        <div class="recommendation ${recommendationClass}">${result.recommendation}</div>
+                        <div class="details">
+                            <div class="detail-section">
+                                <h4>✅ Key Strengths</h4>
+                                <ul>
+                                    ${result.strengths.map(s => `<li>${s}</li>`).join('')}
+                                </ul>
+                            </div>
+                            <div class="detail-section">
+                                <h4>⚠️ Key Gaps</h4>
+                                <ul>
+                                    ${result.gaps.map(g => `<li>${g}</li>`).join('')}
+                                </ul>
+                            </div>
+                        </div>
+                        <div class="reasoning">
+                            <strong>Analysis:</strong> ${result.reasoning}
+                        </div>
+                    </div>
+                `;
+            });
+
+            container.innerHTML = html;
+        }
+
+        // Initialize on page load
+        document.addEventListener('DOMContentLoaded', initializeResumes);
+    </script>
+</body>
+</html>
