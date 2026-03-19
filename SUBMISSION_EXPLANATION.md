@@ -9,9 +9,9 @@
 
 ---
 
-## Explanation of Your Approach (200-300 words)
+## Explanation of Your Approach
 
-I built an **AI-powered Resume Screening System** that automates candidate evaluation against job descriptions using Claude AI.
+I built an **AI-powered Resume Screening System** that automates candidate evaluation against job descriptions.
 
 ### The Problem
 Manual resume screening is subjective, time-consuming, and inconsistent. Hiring teams waste hours reading through resumes without objective criteria.
