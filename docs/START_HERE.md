@@ -1,6 +1,6 @@
 # 🚀 AI RESUME SCREENING SYSTEM - START HERE
 
-**Nutrabay AI Automation Intern Assessment - Complete Solution**
+**ExampleTech AI Automation Intern Assessment - Complete Solution**
 
 ---
 
@@ -20,7 +20,7 @@
 ```bash
 pip install -r requirements.txt
 export ANTHROPIC_API_KEY="your-key-here"
-python resume_screening_system.py
+python src/resume_screening_system.py
 ```
 Results saved to `screening_results.json`
 
@@ -47,7 +47,7 @@ See `GOOGLE_SHEETS_INTEGRATION.md` for setup instructions.
 | **README.md** | Project overview, features, examples |
 | **SOLUTION_DOCUMENTATION.md** | Complete technical deep dive |
 | **GOOGLE_SHEETS_INTEGRATION.md** | Sheet setup and automation |
-| **SUBMISSION_EXPLANATION.md** | What I submitted and why |
+| **docs/SOLUTION_DOCUMENTATION.md** | What I submitted and why |
 | **START_HERE.md** | This file! Quick navigation |
 
 ---
@@ -99,7 +99,7 @@ RANKING:
 1. `pip install -r requirements.txt`
 2. Copy `.env.example` to `.env`
 3. Add your `ANTHROPIC_API_KEY` to `.env`
-4. `python resume_screening_system.py`
+4. `python src/resume_screening_system.py`
 5. Check `screening_results.json`
 
 ### FOR GOOGLE SHEETS
@@ -123,7 +123,7 @@ RANKING:
 ### 👔 For HR/Hiring Managers
 → Start with **README.md** (features & benefits)
 → Then use **Web App** (no setup needed)
-→ Reference **SUBMISSION_EXPLANATION.md** (how it works)
+→ Reference **docs/SOLUTION_DOCUMENTATION.md** (how it works)
 
 ### 💻 For Developers
 → Start with **SOLUTION_DOCUMENTATION.md** (technical deep dive)
@@ -131,7 +131,7 @@ RANKING:
 → Check **GOOGLE_SHEETS_INTEGRATION.md** for integration patterns
 
 ### 📊 For Project Managers
-→ Read **SUBMISSION_EXPLANATION.md** (approach & results)
+→ Read **docs/SOLUTION_DOCUMENTATION.md** (approach & results)
 → Check **README.md** (metrics & performance)
 → Review **SOLUTION_DOCUMENTATION.md** (architecture)
 
@@ -289,14 +289,14 @@ This is a **complete, working solution** including:
 
 ### To Get Started:
 1. **Web app?** → Open `resume_screening_app.html`
-2. **Python?** → Run `python resume_screening_system.py`
+2. **Python?** → Run `python src/resume_screening_system.py`
 3. **Google Sheets?** → Read `GOOGLE_SHEETS_INTEGRATION.md`
 
 ### To Learn More:
 - Features → `README.md`
 - Technical → `SOLUTION_DOCUMENTATION.md`
 - Integration → `GOOGLE_SHEETS_INTEGRATION.md`
-- Submission → `SUBMISSION_EXPLANATION.md`
+- Submission → `docs/SOLUTION_DOCUMENTATION.md`
 
 ### Questions?
 Refer to the appropriate documentation file or check code comments.
@@ -351,7 +351,7 @@ Ready to deploy? See SOLUTION_DOCUMENTATION.md 🎯
 ├── 📚 README.md                          (Overview + features)
 ├── 📖 SOLUTION_DOCUMENTATION.md          (Technical deep dive)
 ├── 📊 GOOGLE_SHEETS_INTEGRATION.md       (Sheet automation)
-├── 📝 SUBMISSION_EXPLANATION.md          (About the solution)
+├── 📝 docs/SOLUTION_DOCUMENTATION.md          (About the solution)
 └── ⭐ START_HERE.md                       (This file)
 ```
 

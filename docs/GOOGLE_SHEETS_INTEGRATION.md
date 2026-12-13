@@ -1,5 +1,5 @@
 # Google Sheets Integration Guide
-## AI Resume Screening System for Nutrabay
+## AI Resume Screening System
 
 ---
 
