@@ -1,5 +1,5 @@
 """
-AI Resume Screening System for Nutrabay
+AI Resume Screening System
 Evaluates resumes against job descriptions using Claude AI
 """
 
@@ -13,7 +13,7 @@ client = Anthropic()
 # Sample Job Description (can be replaced with any JD)
 SAMPLE_JD = """
 Position: Senior Python Developer
-Company: Nutrabay
+Company: ExampleTech
 
 Requirements:
 - 5+ years of Python development experience

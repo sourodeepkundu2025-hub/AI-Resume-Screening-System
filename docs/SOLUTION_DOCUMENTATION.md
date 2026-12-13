@@ -1,11 +1,11 @@
-# AI Resume Screening System - Nutrabay
+# AI Resume Screening System
 ## Complete Solution Documentation
 
 ---
 
 ## EXECUTIVE SUMMARY
 
-I've built an **AI-powered Resume Screening System** for Nutrabay that automates candidate evaluation against job descriptions. The solution includes:
+I've built an **AI-powered Resume Screening System** for ExampleTech that automates candidate evaluation against job descriptions. The solution includes:
 
 - ✅ **Python Backend** with Claude API integration
 - ✅ **Interactive Web Application** with beautiful UI
@@ -223,7 +223,7 @@ export_to_json(results, filename)
 
 3. **Run** the script:
    ```bash
-   python resume_screening_system.py
+   python src/resume_screening_system.py
    ```
 
 4. **View** results in `screening_results.json`
@@ -470,14 +470,14 @@ After: Data-driven scoring + AI reasoning
 ### Integration with Python
 1. Install: `pip install anthropic`
 2. Set API key: `export ANTHROPIC_API_KEY="..."`
-3. Run: `python resume_screening_system.py`
+3. Run: `python src/resume_screening_system.py`
 4. Results in `screening_results.json`
 
 ---
 
 ## CONCLUSION
 
-This solution provides Nutrabay with a **production-ready, AI-powered resume screening system** that:
+This solution provides ExampleTech with a **production-ready, AI-powered resume screening system** that:
 
 - **Saves time**: Automates manual review process
 - **Improves quality**: AI-driven objective evaluation

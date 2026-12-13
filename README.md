@@ -1,4 +1,4 @@
-# AI Resume Screening System - Nutrabay
+# AI Resume Screening System
 
 [![Python](https://img.shields.io/badge/Python-3.8+-blue)](https://python.org)
 [![API](https://img.shields.io/badge/API-Claude-purple)](https://anthropic.com)
@@ -8,7 +8,7 @@
 
 ## 🎯 Overview
 
-Nutrabay's AI Resume Screening System automates the candidate evaluation process using Claude AI. It analyzes resumes against job descriptions, provides objective match scores (0-100), identifies strengths/gaps, and ranks candidates for quick hiring decisions.
+The AI Resume Screening System automates the candidate evaluation process using Claude AI. It analyzes resumes against job descriptions, provides objective match scores (0-100), identifies strengths/gaps, and ranks candidates for quick hiring decisions.
 
 **Key Benefits**:
 - ⚡ **60% faster** screening (from 2 hours to 40 minutes for 10 resumes)
@@ -24,7 +24,7 @@ Nutrabay's AI Resume Screening System automates the candidate evaluation process
 ### Option 1: Web Application (Recommended for HR Teams)
 
 ```bash
-# 1. Download resume_screening_app.html
+# 1. Open web/resume_screening_app.html
 # 2. Open in any web browser
 # 3. Add job description
 # 4. Add candidate resumes
@@ -44,7 +44,7 @@ pip install anthropic python-dotenv
 export ANTHROPIC_API_KEY="sk-ant-..."
 
 # Run screening
-python resume_screening_system.py
+python src/resume_screening_system.py
 
 # View results
 cat screening_results.json
@@ -52,7 +52,7 @@ cat screening_results.json
 
 ### Option 3: Google Sheets Integration
 
-See [GOOGLE_SHEETS_INTEGRATION.md](GOOGLE_SHEETS_INTEGRATION.md) for:
+See [GOOGLE_SHEETS_INTEGRATION.md](docs/GOOGLE_SHEETS_INTEGRATION.md) for:
 - Sheet setup instructions
 - Apps Script automation
 - Formula examples
@@ -107,16 +107,19 @@ Match Score = (Matched Requirements / Total Requirements) × 100
 
 ## 📁 Project Structure
 
-```
-ai-resume-screening/
-├── resume_screening_system.py          # Core Python engine with Claude API
-├── resume_screening_app.html           # Interactive web application
-├── SOLUTION_DOCUMENTATION.md           # Complete technical docs
-├── GOOGLE_SHEETS_INTEGRATION.md        # Google Sheets setup guide
-├── README.md                           # This file
-└── sample_data/
-    ├── sample_jd.txt                  # Example job description
-    └── sample_resumes.txt             # Example resumes
+```text
+AI-Resume-Screening-System/
+├── src/
+│   └── resume_screening_system.py      # Python evaluation CLI using the Anthropic SDK
+├── web/
+│   └── resume_screening_app.html       # Standalone browser UI for interactive screening & CSV/JSON export
+├── docs/
+│   ├── START_HERE.md                   # Quick orientation & usage walkthrough
+│   ├── SOLUTION_DOCUMENTATION.md       # System design, rubric weights, and output schemas
+│   └── GOOGLE_SHEETS_INTEGRATION.md    # Optional Google Apps Script integration notes
+├── requirements.txt                    # Python dependencies
+├── LICENSE                             # MIT License
+└── README.md                           # Project overview
 ```
 
 ---
@@ -308,7 +311,7 @@ function screenAllResumes() {
 }
 ```
 
-See [GOOGLE_SHEETS_INTEGRATION.md](GOOGLE_SHEETS_INTEGRATION.md) for complete setup.
+See [GOOGLE_SHEETS_INTEGRATION.md](docs/GOOGLE_SHEETS_INTEGRATION.md) for complete setup.
 
 ### REST API Endpoint (Future)
 
@@ -408,8 +411,8 @@ api_key = "sk-ant-..." # In code!
 
 ## 📚 Documentation
 
-- [SOLUTION_DOCUMENTATION.md](SOLUTION_DOCUMENTATION.md) - Complete technical guide
-- [GOOGLE_SHEETS_INTEGRATION.md](GOOGLE_SHEETS_INTEGRATION.md) - Sheets setup
+- [SOLUTION_DOCUMENTATION.md](docs/SOLUTION_DOCUMENTATION.md) - Complete technical guide
+- [GOOGLE_SHEETS_INTEGRATION.md](docs/GOOGLE_SHEETS_INTEGRATION.md) - Sheets setup
 - [Code comments](resume_screening_system.py) - Inline documentation
 
 ---
@@ -422,7 +425,7 @@ api_key = "sk-ant-..." # In code!
 python -m http.server 8000
 
 # Run Python backend
-python resume_screening_system.py
+python src/resume_screening_system.py
 ```
 
 ### Production Deployment
@@ -432,7 +435,7 @@ python resume_screening_system.py
 export ANTHROPIC_API_KEY="your-key"
 
 # Run as service
-nohup python resume_screening_system.py > screening.log &
+nohup python src/resume_screening_system.py > screening.log &
 ```
 
 ### Cloud Deployment (AWS/GCP)
@@ -476,7 +479,7 @@ MIT License - Free to use and modify
 - **Documentation**: See included .md files
 - **API Help**: https://docs.anthropic.com
 - **Issues**: Create GitHub issue
-- **Feedback**: suggestions@nutrabay.com
+- **Feedback**: suggestions@ExampleTech.com
 
 ---
 
@@ -499,6 +502,6 @@ open resume_screening_app.html
 
 ---
 
-**Made with ❤️ for Nutrabay's Hiring Team**
+**Made with ❤️ for ExampleTech's Hiring Team**
 
 Efficient hiring starts here. 🎯
